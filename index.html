@@ -1093,6 +1093,9 @@ function decisaoAgregada(times,ateRodada=38){
  return lista;
 }
 function decisaoConcluida(){return Array.isArray(historico?.rodadas?.["38"])&&historico.rodadas["38"].length>=36&&!rodadaEstaAoVivo(38)}
+function renderTabelaDecisao(lista,ate=38){
+ return '<table class="phase-table"><thead><tr><th>Time</th><th>R37</th><th>R38</th><th>Total</th></tr></thead><tbody>'+lista.map(t=>'<tr><td><b>'+t.time+'</b></td>'+[37,38].map(r=>'<td>'+(r<=ate&&temRodada(r)?fmtBR(pontosTime(t.time,r)):'—')+'</td>').join('')+'<td><b>'+fmtBR(t.pf)+'</b></td></tr>').join('')+'</tbody></table>';
+}
 function renderResumoDecisao(times,ate){
  const lista=decisaoAgregada(times,ate);if(lista.length!==2)return "";
  const [a,b]=lista,legs=[37,38].filter(r=>r<=ate&&temRodada(r));
@@ -1324,7 +1327,7 @@ function renderPaginaFase(key){
   const sel=page.querySelector('.fase-select-rodada'), ate=Number(sel.value||cfg.inicio), times=grps[atual], lista=calcGrupoTimesAte(times,cfg.inicio,cfg.agenda,ate);
   const legend=atual.includes('Repescagem')?`<span><i class="pos-dot dot-ok"></i>Classificado</span><span><i class="pos-dot dot-rep"></i>Possível vaga/melhor 2º</span><span><i class="pos-dot dot-bad"></i>Eliminado</span>`:`<span><i class="pos-dot dot-ok"></i>Classificado</span><span><i class="pos-dot dot-rep"></i>Repescagem/3º lugar</span><span><i class="pos-dot dot-bad"></i>Eliminado</span>`;
   const origem=(key==='fase3')?`<div class="info-block origin-final-box"><h3>Origem dos participantes</h3><p class="small">Veja exatamente de qual colocação da Fase 2 cada time veio.</p>${listaOrigemFase3(times,atual)}</div>`:'';
-  page.querySelector('.fase-box-detalhe').innerHTML=`<div class="info-block"><div class="phase-title"><div><h3>${cfg.label} · ${atual}</h3><p class="small">${cfg.desc}</p></div><span class="badge future">${cfgRodadasLabel(cfg)}</span></div><div class="pill-line">${times.map((t,i)=>`<span class="mini-pill">${i+1}. ${t?.time||'A definir'}</span>`).join('')}</div></div><div class="info-block"><h3>Classificação</h3>${renderMiniClassificacao(lista,'',pos=>cfg.status(atual,pos))}<div class="legend">${legend}</div>${!temRodada(cfg.inicio)?'<div class="muted-card">Projeção visual. Depois organizamos os cruzamentos e os classificados definitivos.</div>':''}</div><div class="info-block light">${renderConfrontosRodada(times,cfg.inicio,cfg.agenda,ate,'Jogos da rodada')}</div>${key==='grande'?renderResumoDecisao(times,ate):''}${origem}`;
+  page.querySelector('.fase-box-detalhe').innerHTML=`<div class="info-block"><div class="phase-title"><div><h3>${cfg.label===atual?atual:cfg.label+' · '+atual}</h3><p class="small">${cfg.desc}</p></div><span class="badge future">${cfgRodadasLabel(cfg)}</span></div><div class="pill-line">${times.map((t,i)=>`<span class="mini-pill">${i+1}. ${t?.time||'A definir'}</span>`).join('')}</div></div><div class="info-block"><h3>Classificação</h3>${key==='grande'?renderTabelaDecisao(lista,ate):renderMiniClassificacao(lista,'',pos=>cfg.status(atual,pos))+`<div class="legend">${legend}</div>`}${!temRodada(cfg.inicio)?'<div class="muted-card">Projeção visual. Depois organizamos os cruzamentos e os classificados definitivos.</div>':''}</div><div class="info-block light">${renderConfrontosRodada(times,cfg.inicio,cfg.agenda,ate,'Jogos da rodada')}</div>${key==='grande'?renderResumoDecisao(times,ate):''}${origem}`;
 }
 function renderGrandeFinalExtra(){
   const box=document.getElementById('boxGrandeFinalExtra'); if(!box||!historico)return; const grps=finalTimes();
@@ -2273,7 +2276,7 @@ function renderMeuTime(){
 
     <div class="info-block">
       <h3>Classificação</h3>
-      ${renderTabelaMeuTime(lista, meuTime, statusFn)}
+      ${fase===6?renderTabelaDecisao(lista):renderTabelaMeuTime(lista, meuTime, statusFn)}
       ${fase===6?renderResumoDecisao(finalTimes()[grupoNome]||[],38):''}
     </div>
 
@@ -2977,7 +2980,7 @@ function textoSituacaoTabelaProbabilidade(p){
   return `${pos}, a <b>${Math.abs(p.vantagem)} ponto${Math.abs(p.vantagem)===1?'':'s'}</b> da zona de classificação direta.`;
 }
 function renderProbabilidadeClassificacao(nome){
-  const p=simularProbabilidadeClassificacao(nome);if(!p)return '';
+  const p=simularProbabilidadeClassificacao(nome);if(!p||Number(p.fase)===6||rodadaCompeticaoAtual()>=37)return '';
   const labels=rotulosProbabilidade(p.fase,p.grupo),diag=diagnosticoProbabilidade(p),rec=recomendacaoVitoriasProbabilidade(p);
   const nota=p.simulacoes?`Estimativa feita com <strong>${p.simulacoes.toLocaleString('pt-BR')} simulações</strong>, usando campanha atual, jogos restantes e desempenho recente.`:'A fase já não possui jogos restantes.';
   const vivo=rodadaEstaAoVivo(parciaisCartola?.rodada_dados)?' O placar parcial atual é considerado como se a rodada terminasse agora.':'';
