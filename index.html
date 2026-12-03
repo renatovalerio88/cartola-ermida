@@ -705,6 +705,13 @@ select{background:#020617;color:var(--text);border:1px solid #334155}
 #boxPremiacao .prize-green{border-top:4px solid var(--green)}
 #boxPremiacao .prize-green h3::before{background:var(--green)}
 </style>
+<style id="tabela-decisao-alinhamento">
+table.phase-table.tabela-decisao{width:100%;table-layout:fixed;border-collapse:collapse}
+table.phase-table.tabela-decisao th:first-child,table.phase-table.tabela-decisao td:first-child{width:43%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+table.phase-table.tabela-decisao th:nth-child(n+2),table.phase-table.tabela-decisao td:nth-child(n+2){width:19%;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.phase-table.tabela-decisao th,table.phase-table.tabela-decisao td{padding:10px 4px;vertical-align:middle}
+@media(max-width:480px){table.phase-table.tabela-decisao th,table.phase-table.tabela-decisao td{padding:9px 3px;font-size:clamp(11px,3.3vw,14px)}}
+</style>
 </head>
 <body>
 <header>
@@ -1094,7 +1101,7 @@ function decisaoAgregada(times,ateRodada=38){
 }
 function decisaoConcluida(){return Array.isArray(historico?.rodadas?.["38"])&&historico.rodadas["38"].length>=36&&!rodadaEstaAoVivo(38)}
 function renderTabelaDecisao(lista,ate=38){
- return '<table class="phase-table"><thead><tr><th>Time</th><th>R37</th><th>R38</th><th>Total</th></tr></thead><tbody>'+lista.map(t=>'<tr><td><b>'+t.time+'</b></td>'+[37,38].map(r=>'<td>'+(r<=ate&&temRodada(r)?fmtBR(pontosTime(t.time,r)):'—')+'</td>').join('')+'<td><b>'+fmtBR(t.pf)+'</b></td></tr>').join('')+'</tbody></table>';
+ return '<table class="phase-table tabela-decisao"><thead><tr><th>Time</th><th>R37</th><th>R38</th><th>Total</th></tr></thead><tbody>'+lista.map(t=>'<tr><td><b>'+t.time+'</b></td>'+[37,38].map(r=>'<td>'+(r<=ate&&temRodada(r)?fmtBR(pontosTime(t.time,r)):'—')+'</td>').join('')+'<td><b>'+fmtBR(t.pf)+'</b></td></tr>').join('')+'</tbody></table>';
 }
 function renderResumoDecisao(times,ate){
  const lista=decisaoAgregada(times,ate);if(lista.length!==2)return "";
