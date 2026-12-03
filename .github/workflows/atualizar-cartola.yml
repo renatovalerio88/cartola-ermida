@@ -86,7 +86,7 @@ jobs:
                   return {}
 
           status = buscar_status()
-          execucao_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          execucao_manual = os.environ.get("GITHUB_EVENT_NAME") in ("workflow_dispatch", "push")
           # Revalidar periodicamente mesmo se a API indicar mercado aberto.
           # Evita que o snapshot fique congelado durante toda a rodada.
           from datetime import datetime, timezone
@@ -95,7 +95,7 @@ jobs:
               idade_consulta = (datetime.now(timezone.utc) - datetime.fromisoformat(ultima_consulta.replace("Z", "+00:00"))).total_seconds()
           except (ValueError, AttributeError, TypeError):
               idade_consulta = float("inf")
-          revalidacao_vencida = idade_consulta >= 1800
+          revalidacao_vencida = idade_consulta >= 300
 
           rodada = int(status.get("rodada_atual", 0) or 0)
           status_mercado = int(status.get("status_mercado", 0) or 0)
