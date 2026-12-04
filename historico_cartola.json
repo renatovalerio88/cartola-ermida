@@ -1,6 +1,6 @@
 {
   "liga": "Cartola de Ermida",
-  "ultima_atualizacao": "30/11/2026 11:35:19",
+  "ultima_atualizacao": "04/12/2026 08:56:03",
   "rodadas": {
     "1": [
       {
@@ -10695,9 +10695,335 @@
         "patrimonio": 126.63,
         "fonte_pontos": "rodada_atual_cartola_validado"
       }
+    ],
+    "38": [
+      {
+        "time_id": 3619967,
+        "time": "Forward F. Club",
+        "cartoleiro": "Valcard",
+        "rodada": 38,
+        "pontos": 96.51,
+        "patrimonio": 142.69,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 40995,
+        "time": "WECAM",
+        "cartoleiro": "Renato Valerio",
+        "rodada": 38,
+        "pontos": 95.91,
+        "patrimonio": 143.92,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 6074454,
+        "time": "SardoGalo 13",
+        "cartoleiro": "Álvaro Firmino",
+        "rodada": 38,
+        "pontos": 106.46,
+        "patrimonio": 156.18,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 385413,
+        "time": "Mão C.F",
+        "cartoleiro": "Lucas Mão",
+        "rodada": 38,
+        "pontos": 91.31,
+        "patrimonio": 167.39,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 8976743,
+        "time": "MT10M1T0",
+        "cartoleiro": "Marco Tulio",
+        "rodada": 38,
+        "pontos": 80.21,
+        "patrimonio": 146.62,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 50252506,
+        "time": "Branes25",
+        "cartoleiro": "Roger Nunes",
+        "rodada": 38,
+        "pontos": 82.84,
+        "patrimonio": 146.43,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 195382,
+        "time": "CAMARASSO",
+        "cartoleiro": "André Camarasso",
+        "rodada": 38,
+        "pontos": 71.61,
+        "patrimonio": 146.11,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 60383,
+        "time": "RJ Clube",
+        "cartoleiro": "Ricardo Júdice",
+        "rodada": 38,
+        "pontos": 84.56,
+        "patrimonio": 137.83,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 19198951,
+        "time": "SANTASTICO GLORIOSO I",
+        "cartoleiro": "Renato Do SANTOS",
+        "rodada": 38,
+        "pontos": 80.36,
+        "patrimonio": 158.49,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 25588958,
+        "time": "JUNA FUTEBOL CLUBE",
+        "cartoleiro": "AMARILO JUNIOR",
+        "rodada": 38,
+        "pontos": 76.41,
+        "patrimonio": 152.61,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 654232,
+        "time": "D1OS",
+        "cartoleiro": "10inho",
+        "rodada": 38,
+        "pontos": 115.59,
+        "patrimonio": 145.17,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 974057,
+        "time": "S.C. Finha Paulista",
+        "cartoleiro": "Lucas Guedes",
+        "rodada": 38,
+        "pontos": 87.66,
+        "patrimonio": 141.41,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 2745059,
+        "time": "Epidemia Sport Clube",
+        "cartoleiro": "Jorge Queiroz",
+        "rodada": 38,
+        "pontos": 63.31,
+        "patrimonio": 174.9,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 91357,
+        "time": "DP-SC",
+        "cartoleiro": "D Pedro",
+        "rodada": 38,
+        "pontos": 93.61,
+        "patrimonio": 168.4,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 29565271,
+        "time": "Legione Romanista",
+        "cartoleiro": "Arthur Godioso",
+        "rodada": 38,
+        "pontos": 33.84,
+        "patrimonio": 153.22,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 28538913,
+        "time": "Maria Gol De Costas",
+        "cartoleiro": "Rafa Palhares",
+        "rodada": 38,
+        "pontos": 98.88,
+        "patrimonio": 134.28,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 178173,
+        "time": "Jack Golden",
+        "cartoleiro": "Dourado",
+        "rodada": 38,
+        "pontos": 76.38,
+        "patrimonio": 140.37,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 21141036,
+        "time": "Ardam Cabubu",
+        "cartoleiro": "Guizoba",
+        "rodada": 38,
+        "pontos": 97.16,
+        "patrimonio": 173.91,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 50327258,
+        "time": "Digdigie94",
+        "cartoleiro": "DigdigieCabuloso",
+        "rodada": 38,
+        "pontos": 45.48,
+        "patrimonio": 170.79,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 18434405,
+        "time": "Gabiru cabuloso",
+        "cartoleiro": "Wendell Costa",
+        "rodada": 38,
+        "pontos": 70.13,
+        "patrimonio": 169.39,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 1193651,
+        "time": "CruzeiroKiller",
+        "cartoleiro": "André Pitanga",
+        "rodada": 38,
+        "pontos": 79.86,
+        "patrimonio": 145.72,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 25565544,
+        "time": "CHARLLOTTTE F.C.",
+        "cartoleiro": "Charles Duek",
+        "rodada": 38,
+        "pontos": 96.7,
+        "patrimonio": 156.66,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 28604976,
+        "time": "Galo de Rio Doce FC",
+        "cartoleiro": "Pedro Natali",
+        "rodada": 38,
+        "pontos": 88.55,
+        "patrimonio": 148.33,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 14705949,
+        "time": "Seu Cuca Futebol",
+        "cartoleiro": "Xande Costa",
+        "rodada": 38,
+        "pontos": 101.53,
+        "patrimonio": 146.48,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 214265,
+        "time": "Framos F.C",
+        "cartoleiro": "Fernando Ramos",
+        "rodada": 38,
+        "pontos": 85.1,
+        "patrimonio": 130.04,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 186377,
+        "time": "JACB FC",
+        "cartoleiro": "Juca Barros",
+        "rodada": 38,
+        "pontos": 77.93,
+        "patrimonio": 145.35,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 51042838,
+        "time": "A76 FC",
+        "cartoleiro": "Alan Guimarães",
+        "rodada": 38,
+        "pontos": 45.04,
+        "patrimonio": 152.71,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 285883,
+        "time": "Kayser Football",
+        "cartoleiro": "Pedro Kayser",
+        "rodada": 38,
+        "pontos": 97.11,
+        "patrimonio": 157.13,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 3128927,
+        "time": "Jafeth G.D.F.C.",
+        "cartoleiro": "Henrique Jafeth",
+        "rodada": 38,
+        "pontos": 111.27,
+        "patrimonio": 131.99,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 25937153,
+        "time": "GALOBERA F.C",
+        "cartoleiro": "Gabriel Carvalho",
+        "rodada": 38,
+        "pontos": 74.5,
+        "patrimonio": 134.52,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 1005072,
+        "time": "PELUDÃO13",
+        "cartoleiro": "WAGNER",
+        "rodada": 38,
+        "pontos": 72.42,
+        "patrimonio": 137.21,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 49415297,
+        "time": "SemFreio LEFC1988",
+        "cartoleiro": "LEANDRO CAMPOS GIANI",
+        "rodada": 38,
+        "pontos": 61.74,
+        "patrimonio": 128.04,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 103947,
+        "time": "Campista F. C",
+        "cartoleiro": "Rafael Abrantes",
+        "rodada": 38,
+        "pontos": 67.96,
+        "patrimonio": 135.19,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 24449,
+        "time": "Sport Club Prexeca Bangers",
+        "cartoleiro": "Giovanni Guedes",
+        "rodada": 38,
+        "pontos": 74.75,
+        "patrimonio": 136.47,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 25889523,
+        "time": "Clube de Regatas Sô",
+        "cartoleiro": "Betinho Valerio",
+        "rodada": 38,
+        "pontos": 30.99,
+        "patrimonio": 142.09,
+        "fonte_pontos": "api_time_id_validado"
+      },
+      {
+        "time_id": 596168,
+        "time": "Galo Doido BH 93",
+        "cartoleiro": "Lucas Real",
+        "rodada": 38,
+        "pontos": 87.98,
+        "patrimonio": 126.34,
+        "fonte_pontos": "api_time_id_validado"
+      }
     ]
   },
-  "ultima_rodada_fechada": 37,
+  "ultima_rodada_fechada": 38,
   "ultima_recuperacao_historica": {
     "rodada": 23,
     "data": "20/08/2026 12:33:30",
