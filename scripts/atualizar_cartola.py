@@ -739,7 +739,9 @@ if rodada_status <= 0:
     )
 
 
-if not mercado_aberto:
+temporada_encerrada = mercado_status == 6 and rodada_status == 38 and not status.get('bola_rolando', False)
+
+if not mercado_aberto and not temporada_encerrada:
     print()
     print(
         "Mercado ainda não está aberto."
@@ -758,7 +760,7 @@ if not mercado_aberto:
 
 
 rodada_para_salvar = (
-    rodada_status - 1
+    rodada_status if temporada_encerrada else rodada_status - 1
 )
 
 
@@ -842,7 +844,7 @@ print(
 )
 
 
-mapa_snapshot = (
+mapa_snapshot = {} if temporada_encerrada else (
     mapa_snapshot_validado(
         rodada_para_salvar
     )
