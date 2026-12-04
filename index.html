@@ -1983,9 +1983,18 @@ function premioMensalTime(nome){
   return lideresMensaisConfirmados().reduce((total,p)=>
     total+(p.completo&&p.lider?.time===nome?p.valor:0),0);
 }
+function premiacaoMataMataFinal(){
+  if(Number(historico?.ultima_rodada_fechada||0)<38 || !decisaoConcluida())return [];
+  const fases=finalTimes();
+  const final=decisaoAgregada(fases["Grande Final"]||[],38);
+  const terceiro=decisaoAgregada(fases["3º lugar"]||[],38);
+  if([final,terceiro].some(l=>l.length!==2||l.some(t=>t.j!==2)||l[0].v!==1))return [];
+  const lista=[...final,...terceiro];
+  if(new Set(lista.map(t=>t.time)).size!==4)return [];
+  return lista.map((t,i)=>({...t,premio:[360,200,100,50][i]}));
+}
 function premioMataMataTime(nome){
-  // Entra somente quando a última fase terminar.
-  return 0;
+  return premiacaoMataMataFinal().find(t=>t.time===nome)?.premio||0;
 }
 function premioAtualTime(nome){
   return premioTradicionalTime(nome)+premioLigaRealTime(nome)+premioTurnoTime(nome)+premioMensalTime(nome)+premioMataMataTime(nome);
@@ -2055,6 +2064,8 @@ function renderPremiacao(){
   const premiosTrad=[600,480,415,360,295,240];
   const premiosMata=[360,200,100,50];
   const participantes=tabelaPremiacaoParticipantes();
+  const mataFinal=premiacaoMataMataFinal();
+  const encerrado=mataFinal.length===4 && participantes.reduce((s,t)=>s+t.totalPremio,0)===35*176;
 
   box.innerHTML=`
     <div class="info-block light prize-gold">
@@ -2069,7 +2080,7 @@ function renderPremiacao(){
     <div class="prize-grid">
       <div class="prize-card"><h3>Turnos</h3><div class="money-row"><b>1º Turno</b><span>R$ 100,00</span></div><div class="money-row"><b>2º Turno</b><span>R$ 100,00</span></div></div>
       <div class="prize-card"><h3>Mensais</h3><div class="money-row"><b>Setembro</b><span>R$ 50,00</span></div><div class="money-row"><b>Outubro</b><span>R$ 50,00</span></div><div class="money-row"><b>Novembro</b><span>R$ 50,00</span></div><div class="money-row"><b>Dezembro</b><span>R$ 50,00</span></div></div>
-      <div class="prize-card"><h3>Mata-mata</h3>${premiosMata.map((v,i)=>`<div class="money-row"><b>${i+1}º lugar</b><span>${dinheiro(v)}</span></div>`).join('')}<div class="warn-mini">Será incluído quando terminar a última fase.</div></div>
+      <div class="prize-card"><h3>Mata-mata</h3>${premiosMata.map((v,i)=>`<div class="money-row"><b>${i+1}º lugar</b><span>${dinheiro(v)}</span></div>`).join('')}${mataFinal.length?`<p class="small">Resultado confirmado.</p>`:`<div class="warn-mini">Aguardando decisão.</div>`}</div>
       <div class="prize-card"><h3>Tradicional</h3>${premiosTrad.map((v,i)=>`<div class="money-row"><b>${i+1}º lugar</b><span>${dinheiro(v)}</span></div>`).join('')}</div>
       <div class="prize-card"><h3>Liga Real</h3><div class="money-row"><b>38 rodadas</b><span>${dinheiro(2660)}</span></div><p class="small">R$ 70 para o maior pontuador de cada rodada.</p></div>
     </div>
@@ -2101,12 +2112,13 @@ function renderPremiacao(){
       ${real.length?`<table class="table-mini"><thead><tr><th>#</th><th>Time</th><th>Vitórias</th><th>Prêmio</th></tr></thead><tbody>${real.map((t,i)=>`<tr><td>${i+1}</td><td><b>${t.time}</b></td><td>${t.vitorias}</td><td>${dinheiro(t.premio)}</td></tr>`).join('')}</tbody></table>`:'<div class="muted-card">Ainda sem vencedores de rodada.</div>'}
     </div>
 
-    <div class="info-block prize-green"><h3>Premiação atual por participante</h3>
-      <p class="small">Ranking parcial. Toque em um time para conferir a composição do valor.</p>
+    ${mataFinal.length?`<div class="info-block prize-green"><h3>Premiação do Mata-mata</h3><table class="table-mini"><thead><tr><th>#</th><th>Time</th><th>Prêmio</th></tr></thead><tbody>${mataFinal.map((t,i)=>`<tr><td>${i+1}</td><td><b>${t.time}</b></td><td>${dinheiro(t.premio)}</td></tr>`).join("")}</tbody></table></div>`:""}
+    <div class="info-block prize-green"><h3>Premiação ${encerrado?"final":"atual"} por participante</h3>
+      <p class="small">Ranking ${encerrado?"final":"parcial"}. Toque em um time para conferir a composição do valor.</p>
       <table class="table-mini"><thead><tr><th>#</th><th>Time</th><th>Prêmio</th></tr></thead><tbody>
         ${participantes.map((t,i)=>`<tr><td>${i+1}</td><td><details class="prize-expand"><summary><span class="prize-expand-symbol" aria-hidden="true"></span><span>${t.time}</span></summary><div class="small" style="padding:8px 0">${[["Tradicional",t.tradicional],["Liga Real",t.ligaReal],["Turnos",t.turnos],["Mensais",t.mensais],["Mata-mata",t.mata]].filter(([,v])=>v>0).map(([nome,v])=>`${nome}: ${dinheiro(v)}`).join(' · ')||'Nenhum prêmio contabilizado'}</div></details></td><td><b>${dinheiro(t.totalPremio)}</b></td></tr>`).join('')}
       </tbody></table>
-      <p class="small">Mata-mata será contabilizado após a decisão. Lideranças mensais provisórias não entram nos totais.</p>
+      <p class="small">${mataFinal.length?"Mata-mata contabilizado.":"Mata-mata será contabilizado após a decisão."} Total apurado: ${dinheiro(participantes.reduce((s,t)=>s+t.totalPremio,0))}. Lideranças mensais provisórias não entram nos totais.</p>
     </div>`;
 }
 
