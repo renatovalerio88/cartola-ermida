@@ -1,16 +1,8 @@
 name: Atualizar Cartola
 
+# Temporada 2026 encerrada. Durante a pausa, executar somente manualmente.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/atualizar-cartola.yml"
-      - "scripts/atualizar_rodada_atual.py"
-  schedule:
-    # Intervalo de 5 minutos; minutos deslocados para reduzir atrasos no topo da hora.
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
 
 permissions:
   contents: write
