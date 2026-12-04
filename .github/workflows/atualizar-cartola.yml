@@ -183,8 +183,38 @@ jobs:
               )
           PY
 
+      - name: Consolidar encerramento da temporada
+        if: steps.mercado.outputs.status == '6' && steps.mercado.outputs.rodada == '38' && steps.mercado.outputs.bola_rolando == 'false'
+        shell: bash
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          python scripts/atualizar_cartola.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          h = json.loads(Path("historico_cartola.json").read_text())
+          assert h.get("ultima_rodada_fechada") == 38
+          assert len(h["rodadas"]["38"]) == 36
+          p = Path("rodada_atual_cartola.json")
+          d = json.loads(p.read_text())
+          d.update(rodada_cartola=38, rodada_dados=38, status_mercado=6, mercado_aberto=False, bola_rolando=False, rodada_em_andamento=False, times=h["rodadas"]["38"], fonte="historico_cartola.json", observacao="Temporada 2026 encerrada. Resultados oficiais consolidados.")
+          d["monitoramento"].update(modo="temporada_encerrada", houve_parciais_validas=False)
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2)+"\n")
+          Path("parciais_cartola.json").unlink(missing_ok=True)
+          PY
+          git add historico_cartola.json rodada_atual_cartola.json
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "Consolida resultados oficiais da temporada 2026"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - name: Atualizar parciais ao vivo nesta execução
-        if: steps.mercado.outputs.mercado_aberto == 'false'
+        if: steps.mercado.outputs.mercado_aberto == 'false' && steps.mercado.outputs.status != '6'
         shell: bash
         run: |
           set -e
@@ -205,7 +235,7 @@ jobs:
           fi
 
       - name: Verificar atualização após fechamento do mercado
-        if: steps.mercado.outputs.mercado_aberto == 'false'
+        if: steps.mercado.outputs.mercado_aberto == 'false' && steps.mercado.outputs.status != '6'
         shell: bash
         run: |
           python - <<'PY'
